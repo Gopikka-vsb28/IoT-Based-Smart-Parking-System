@@ -52,8 +52,12 @@ function showDimensions() {
 }
 
 
+
 function displaySlots() {
     const container = document.getElementById("slots");
+
+    if (!container) return;
+
     container.innerHTML = "";
 
     slots.forEach(slot => {
@@ -77,15 +81,14 @@ function displaySlots() {
         container.appendChild(div);
     });
 
-    // Update Dashboard
     const total = slots.length;
     const occupied = slots.filter(slot => slot.occupied).length;
-    const available = total - occupied;
 
     document.getElementById("totalSlots").textContent = total;
-    document.getElementById("availableSlots").textContent = available;
+    document.getElementById("availableSlots").textContent = total - occupied;
     document.getElementById("occupiedSlots").textContent = occupied;
 }
+
 
 
 function allocateSlot() {

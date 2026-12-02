@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Parking Management System</title>
+    <title>IoT-Based Smart Parking Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,55 +14,65 @@
         <p>Smart and Easy Parking Management</p>
     </header>
 
-<section class="parking">
-    <h2>Parking Slot Status</h2>
-    <div id="slots" class="slot-container"></div>
-</section>
+    <main>
 
+        <!-- Parking Dashboard -->
+        <section class="dashboard">
+            <h2>Parking Dashboard</h2>
 
-    
-<main>
-   
-<section class="dashboard">
-    <h2>Parking Dashboard</h2>
+            <div class="dashboard-container">
+                <div class="dashboard-card total">
+                    <h3>Total Slots</h3>
+                    <p id="totalSlots">6</p>
+                </div>
 
-    <div class="dashboard-container">
-        <div class="dashboard-card total">
-            <h3>Total Slots</h3>
-            <p id="totalSlots">6</p>
-        </div>
+                <div class="dashboard-card available">
+                    <h3>Available Slots</h3>
+                    <p id="availableSlots">6</p>
+                </div>
 
-        <div class="dashboard-card available">
-            <h3>Available Slots</h3>
-            <p id="availableSlots">6</p>
-        </div>
+                <div class="dashboard-card occupied">
+                    <h3>Occupied Slots</h3>
+                    <p id="occupiedSlots">0</p>
+                </div>
+            </div>
+        </section>
 
-        <div class="dashboard-card occupied">
-            <h3>Occupied Slots</h3>
-            <p id="occupiedSlots">0</p>
-        </div>
-    </div>
-</section>
+        <!-- Vehicle Selection -->
+        <section class="selection">
+            <h2>Select Your Vehicle</h2>
 
+            <label>Vehicle Category</label>
+            <select id="category" onchange="updateModels()">
+                <option value="two">Two Wheeler</option>
+                <option value="four">Four Wheeler</option>
+            </select>
 
-    <section class="selection">
-        <h2>Select Your Vehicle</h2>
-        <label>Vehicle Category</label>
-        <select id="category" onchange="updateModels()">
-            <option value="two">Two Wheeler</option>
-            <option value="four">Four Wheeler</option>
-        </select>
-        <label>Vehicle Model</label>
-        <select id="model" onchange="showDimensions()"></select>
-        <p id="dimensions">Vehicle dimensions will appear here.</p>
-        <button onclick="allocateSlot()">Find Parking Slot</button>
-        <h3 id="result"></h3>
-    </section>
+            <label>Vehicle Model</label>
+            <select id="model" onchange="showDimensions()"></select>
 
-    <section class="parking">
-        <h2>Parking Slot Status</h2>
-        <div id="slots" class="slot-container"></div>
-    </section>
-</main>
+            <p id="dimensions">Vehicle dimensions will appear here.</p>
+
+            <button onclick="allocateSlot()">Find Parking Slot</button>
+
+            <h3 id="result"></h3>
+        </section>
+
+        <!-- Parking Slot Status -->
+        <section class="parking">
+            <h2>Parking Slot Status</h2>
+            <div id="slots" class="slot-container"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>IoT-Based Smart Parking Management System | Mini Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
 
        
