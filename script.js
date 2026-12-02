@@ -51,18 +51,22 @@ function showDimensions() {
         `Length: ${vehicle.length} m | Width: ${vehicle.width} m`;
 }
 
+
 function displaySlots() {
     const container = document.getElementById("slots");
     container.innerHTML = "";
 
     slots.forEach(slot => {
         const div = document.createElement("div");
+
         div.className = "slot " +
-            (slot.occupied ? "occupied" : "available");
+            (slot.occupied ? "occupied" : "available") +
+            (slot.type === "two" ? " bike-slot" : " car-slot");
 
         div.innerHTML = `
             <h3>${slot.id}</h3>
             <p>${slot.type === "two" ? "Two Wheeler" : "Four Wheeler"}</p>
+            <p>Size: ${slot.length}m × ${slot.width}m</p>
             <strong>${slot.occupied ? "Occupied" : "Available"}</strong>
             <br>
             <button onclick="releaseSlot('${slot.id}')">
@@ -72,7 +76,17 @@ function displaySlots() {
 
         container.appendChild(div);
     });
+
+    // Update Dashboard
+    const total = slots.length;
+    const occupied = slots.filter(slot => slot.occupied).length;
+    const available = total - occupied;
+
+    document.getElementById("totalSlots").textContent = total;
+    document.getElementById("availableSlots").textContent = available;
+    document.getElementById("occupiedSlots").textContent = occupied;
 }
+
 
 function allocateSlot() {
     const category = document.getElementById("category").value;

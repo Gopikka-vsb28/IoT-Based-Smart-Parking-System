@@ -106,3 +106,81 @@ footer {
         font-size: 20px;
     }
 }
+
+/* Dashboard Design */
+.dashboard {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.dashboard-card {
+    padding: 22px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.dashboard-card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.dashboard-card p {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 12px 0 0;
+}
+
+.dashboard-card.total {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.dashboard-card.available {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.dashboard-card.occupied {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Parking Slot Improvements */
+
+.slot {
+    transition: transform 0.2s ease;
+    min-height: 180px;
+}
+
+.slot:hover {
+    transform: translateY(-4px);
+}
+
+.bike-slot {
+    border-top: 5px solid #2563eb;
+}
+
+.car-slot {
+    border-top: 5px solid #9333ea;
+}
+
+.slot p {
+    margin: 10px 0;
+    font-size: 14px;
+}
