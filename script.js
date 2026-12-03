@@ -198,3 +198,4 @@ function releaseSlot(id) {
 
 updateModels();
 displaySlots();
+displayHistory();
