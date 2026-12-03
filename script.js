@@ -23,7 +23,9 @@ const slots = [
     { id: "S6", type: "four", length: 6.0, width: 2.8, occupied: false }
 ];
 // Vehicle Entry & Exit History
-const parkingHistory = [];
+const parkingHistory = JSON.parse(
+    localStorage.getItem("parkingHistory")
+) || [];
 
 function updateModels() {
     const category = document.getElementById("category").value;
@@ -89,6 +91,12 @@ function displaySlots() {
     document.getElementById("totalSlots").textContent = total;
     document.getElementById("availableSlots").textContent = total - occupied;
     document.getElementById("occupiedSlots").textContent = occupied;
+}
+function saveHistory() {
+    localStorage.setItem(
+        "parkingHistory",
+        JSON.stringify(parkingHistory)
+    );
 }
 function displayHistory() {
     const body = document.getElementById("historyBody");
@@ -156,7 +164,9 @@ function allocateSlot() {
 };
 
 parkingHistory.unshift(entry);
+saveHistory();
 selected.historyEntry = entry;
+
 
 displayHistory();
 
@@ -178,7 +188,7 @@ function releaseSlot(id) {
     }
 
     slot.occupied = false;
-
+    saveHistory();
     displayHistory();
         document.getElementById("result").textContent =
             `${id} is now available.`;
