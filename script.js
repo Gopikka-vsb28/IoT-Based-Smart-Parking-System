@@ -23,9 +23,15 @@ const slots = [
     { id: "S6", type: "four", length: 6.0, width: 2.8, occupied: false }
 ];
 // Vehicle Entry & Exit History
-const parkingHistory = JSON.parse(
-    localStorage.getItem("parkingHistory")
-) || [];
+const parkingHistory = [
+    {
+        vehicle: "Bike",
+        slot: "S1",
+        entryTime: "10:30 AM",
+        exitTime: "-",
+        status: "Parked"
+    }
+];
 
 function updateModels() {
     const category = document.getElementById("category").value;
