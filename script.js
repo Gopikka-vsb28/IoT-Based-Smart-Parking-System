@@ -22,6 +22,8 @@ const slots = [
     { id: "S5", type: "four", length: 5.0, width: 2.5, occupied: false },
     { id: "S6", type: "four", length: 6.0, width: 2.8, occupied: false }
 ];
+// Vehicle Entry & Exit History
+const parkingHistory = [];
 
 function updateModels() {
     const category = document.getElementById("category").value;
@@ -88,7 +90,36 @@ function displaySlots() {
     document.getElementById("availableSlots").textContent = total - occupied;
     document.getElementById("occupiedSlots").textContent = occupied;
 }
+function displayHistory() {
+    const body = document.getElementById("historyBody");
 
+    if (!body) return;
+
+    body.innerHTML = "";
+
+    if (parkingHistory.length === 0) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="5">No parking history available.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    parkingHistory.forEach(item => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${item.vehicle}</td>
+            <td>${item.slot}</td>
+            <td>${item.entryTime}</td>
+            <td>${item.exitTime}</td>
+            <td>${item.status}</td>
+        `;
+
+        body.appendChild(row);
+    });
+}
 
 
 function allocateSlot() {
@@ -116,6 +147,18 @@ function allocateSlot() {
 
     const selected = suitableSlots[0];
     selected.occupied = true;
+    const entry = {
+    vehicle: model,
+    slot: selected.id,
+    entryTime: new Date().toLocaleTimeString(),
+    exitTime: "-",
+    status: "Parked"
+};
+
+parkingHistory.unshift(entry);
+selected.historyEntry = entry;
+
+displayHistory();
 
     result.textContent =
         `Your Parking Slot is ${selected.id}`;
@@ -127,7 +170,16 @@ function releaseSlot(id) {
     const slot = slots.find(s => s.id === id);
 
     if (slot) {
-        slot.occupied = false;
+
+    if (slot.historyEntry) {
+        slot.historyEntry.exitTime = new Date().toLocaleTimeString();
+        slot.historyEntry.status = "Exited";
+        slot.historyEntry = null;
+    }
+
+    slot.occupied = false;
+
+    displayHistory();
         document.getElementById("result").textContent =
             `${id} is now available.`;
         displaySlots();

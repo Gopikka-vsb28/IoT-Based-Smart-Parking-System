@@ -184,3 +184,37 @@ footer {
     margin: 10px 0;
     font-size: 14px;
 }
+/* Vehicle Entry & Exit History */
+.history {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.history table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.history th,
+.history td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.history th {
+    background: #2563eb;
+    color: white;
+}
+
+.history tr:nth-child(even) {
+    background: #f2f2f2;
+}
