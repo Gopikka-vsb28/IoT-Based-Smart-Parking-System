@@ -132,6 +132,7 @@ function displayHistory() {
 
         row.innerHTML = `
             <td>${item.vehicle}</td>
+            <td>${item.vehicleNumber}</td>
             <td>${item.slot}</td>
             <td>${item.entryTime}</td>
             <td>${item.exitTime}</td>
@@ -175,6 +176,12 @@ if (alreadyParked) {
     suitableSlots.sort((a, b) =>
         (a.length * a.width) - (b.length * b.width)
     );
+    alert(
+    "Category: " + category +
+    "\nModel: " + model +
+    "\nVehicle: " + JSON.stringify(vehicle) +
+    "\nSuitable Slots: " + suitableSlots.length
+);
 
     const result = document.getElementById("result");
 
