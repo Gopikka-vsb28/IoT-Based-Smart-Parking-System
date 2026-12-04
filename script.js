@@ -23,6 +23,19 @@ const slots = [
     { id: "S6", type: "four", length: 6.0, width: 2.8, occupied: false }
 ];
 // Vehicle Entry & Exit History
+const savedSlots = JSON.parse(
+    localStorage.getItem("parkingSlots")
+);
+
+if (savedSlots) {
+    savedSlots.forEach(savedSlot => {
+        const slot = slots.find(s => s.id === savedSlot.id);
+
+        if (slot) {
+            slot.occupied = savedSlot.occupied;
+        }
+    });
+}
 const parkingHistory = JSON.parse(
     localStorage.getItem("parkingHistory")
 ) || [];
@@ -155,6 +168,7 @@ function allocateSlot() {
 
     const selected = suitableSlots[0];
     selected.occupied = true;
+    saveSlots();
     const entry = {
     vehicle: model,
     slot: selected.id,
@@ -188,6 +202,7 @@ function releaseSlot(id) {
     }
 
     slot.occupied = false;
+    saveSlots();
     saveHistory();
     displayHistory();
         document.getElementById("result").textContent =
