@@ -74,9 +74,16 @@
             </select>
 
             <label>Vehicle Model</label>
-            <select id="model" onchange="showDimensions()"></select>
+<select id="model" onchange="showDimensions()"></select>
 
-            <p id="dimensions">Vehicle dimensions will appear here.</p>
+<label>Vehicle Registration Number</label>
+<input
+    type="text"
+    id="vehicleNumber"
+    placeholder="Example: TN 39 AB 1234"
+>
+
+<p id="dimensions">Vehicle dimensions will appear here.</p>
 
             <button onclick="allocateSlot()">Find Parking Slot</button>
 

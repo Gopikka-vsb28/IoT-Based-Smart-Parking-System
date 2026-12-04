@@ -147,6 +147,23 @@ function allocateSlot() {
     const category = document.getElementById("category").value;
     const model = document.getElementById("model").value;
     const vehicle = vehicles[category][model];
+    const vehicleNumber = document.getElementById("vehicleNumber").value.trim().toUpperCase();
+    if (vehicleNumber === "") {
+    document.getElementById("result").textContent =
+        "Please Enter Vehicle Registration Number.";
+    return;
+}
+
+const alreadyParked = parkingHistory.some(item =>
+    item.vehicleNumber === vehicleNumber &&
+    item.status === "Parked"
+);
+
+if (alreadyParked) {
+    document.getElementById("result").textContent =
+        "Vehicle Already Parked!";
+    return;
+}
 
     const suitableSlots = slots.filter(slot =>
         slot.type === category &&
@@ -171,6 +188,7 @@ function allocateSlot() {
     saveSlots();
     const entry = {
     vehicle: model,
+    vehicleNumber: vehicleNumber,
     slot: selected.id,
     entryTime: new Date().toLocaleTimeString(),
     exitTime: "-",
