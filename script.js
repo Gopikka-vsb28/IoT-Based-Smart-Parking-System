@@ -191,6 +191,7 @@ if (alreadyParked) {
     }
 
     const selected = suitableSlots[0];
+    alert("Selected Slot: " + selected.id);
     selected.occupied = true;
     saveSlots();
     const entry = {
@@ -210,9 +211,11 @@ selected.historyEntry = entry;
 displayHistory();
 
     result.textContent =
-        `Your Parking Slot is ${selected.id}`;
+    `Your Parking Slot is ${selected.id}`;
 
-    displaySlots();
+alert("Allocation Completed Successfully!");
+
+displaySlots();
 }
 
 function releaseSlot(id) {
